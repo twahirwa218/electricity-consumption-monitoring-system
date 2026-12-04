@@ -1,68 +1,154 @@
-Data Normalization
+Database Normalization
 
 1. Introduction
 
-This document explains how the electricity consumption dataset is organized into relational tables to reduce data duplication and improve data consistency.
+This document explains how the Power Consumption of Tetouan City dataset is transformed from Unnormalized Form (UNF) into First Normal Form (1NF), Second Normal Form (2NF), and Third Normal Form (3NF).
+
+The purpose is to reduce data redundancy, improve data organization, and maintain data integrity.
+
+The original dataset contains 52,416 records and nine columns. Each record represents electricity consumption and weather measurements recorded every 10 minutes.
 
 2. Unnormalized Form (UNF)
 
-The original dataset contains electricity consumption readings and weather measurements recorded at specific times for different distribution zones.
+The original dataset is in a wide format. Each row contains weather measurements and electricity consumption for three distribution zones.
 
-In UNF, the data is stored together in one table, with several types of information in the same record.
+The three zone consumption columns form a repeating group because they represent the same type of information for different zones.
 
-Example fields:
+Sample UNF Records
 
-* Date
-* Time
-* Temperature
-* Humidity
-* Wind Speed
-* Zone 1 Power Consumption
-* Zone 2 Power Consumption
-* Zone 3 Power Consumption
+DateTime	Temperature	Humidity	Zone 1 Consumption	Zone 2 Consumption	Zone 3 Consumption
+1/1/2017 0:00	6.559	73.8	34055.6962	16128.87538	20240.96386
+1/1/2017 0:10	6.414	74.5	29814.68354	19375.07599	20131.08434
+1/1/2017 0:20	6.313	74.5	29128.10127	19006.68693	19668.43373
+
+Problem identified: The three zone consumption values are stored in separate columns instead of being represented as individual zone records.
 
 3. First Normal Form (1NF)
 
-The dataset is organized so that each column contains a single value and each record can be uniquely identified.
+To achieve 1NF, each field must contain one atomic value, and repeating groups must be removed.
 
-The repeated zone consumption columns are converted into separate rows, with one zone reading per record.
+The three zone consumption columns are transformed into individual rows. Each row represents one zone’s consumption at a particular time.
 
-Proposed fields:
+Sample 1NF Records
 
-* Reading ID
-* Date and Time
-* Zone
-* Power Consumption
-* Temperature
-* Humidity
-* Wind Speed
+DateTime	Zone_Name	Consumption
+1/1/2017 0:00	Zone 1	34055.6962
+1/1/2017 0:00	Zone 2	16128.87538
+1/1/2017 0:00	Zone 3	20240.96386
+
+The weather measurements are associated with the same DateTime.
+
+Improvement: Repeating groups have been removed, and each row contains one zone’s consumption value.
 
 4. Second Normal Form (2NF)
 
-The tables are organized so that every non-key attribute depends on the whole primary key.
+To achieve 2NF, the database must first be in 1NF, and every non-key attribute must depend on the whole candidate key.
 
-Zone information and weather information are separated from individual consumption readings where appropriate. This removes partial dependencies.
+The natural composite key for the normalized consumption records is:
+
+(DateTime, Zone_Name)
+
+The following dependencies were identified:
+
+* Weather measurements depend on DateTime only.
+* Zone information depends on Zone_Name only.
+* Consumption depends on both DateTime and Zone_Name.
+
+Therefore, the information is separated into three logical tables.
+
+A. Time and Weather Information
+
+DateTime	Temperature	Humidity
+1/1/2017 0:00	6.559	73.8
+1/1/2017 0:10	6.414	74.5
+1/1/2017 0:20	6.313	74.5
+
+B. Distribution Zone
+
+Zone_Name
+
+Zone 1
+
+Zone 2
+
+Zone 3
+
+C. Consumption Information
+
+DateTime	Zone_Name	Consumption
+1/1/2017 0:00	Zone 1	34055.6962
+1/1/2017 0:00	Zone 2	16128.87538
+1/1/2017 0:00	Zone 3	20240.96386
+
+Improvement: Partial dependencies are removed by separating time/weather information and zone information from consumption records.
 
 5. Third Normal Form (3NF)
 
-The tables are organized so that non-key attributes depend only on the primary key, not on other non-key attributes.
+To achieve 3NF, the database must be in 2NF and contain no transitive dependencies.
 
-The proposed database contains these related tables:
+The logical database design uses five related tables:
 
-1. Distribution_Zone – stores distribution zone information.
-2. Consumption_Reading – stores electricity consumption readings.
-3. Weather_Reading – stores weather measurements.
-4. Time_Dimension – stores date and time information.
-5. Peak_Demand_Alert – stores detected high-demand events.
+1. TIME_DIMENSION
 
-6. Benefits of Normalization
+Column	Description
+Time_ID (PK)	Unique time identifier
+DateTime	Date and time of the reading
 
-* Reduces unnecessary data duplication.
-* Improves data consistency.
-* Makes data easier to maintain.
-* Supports reliable electricity consumption analysis.
-* Helps identify peak-demand periods.
+2. WEATHER_READING
 
-7. Note
+Column	Description
+Time_ID (PK, FK)	References TIME_DIMENSION
+Temperature	Recorded temperature
+Humidity	Recorded humidity
+Wind_Speed	Recorded wind speed
+General_Diffuse_Flows	General diffuse flow measurement
+Diffuse_Flows	Diffuse flow measurement
 
-The final table structures and sample records will be checked against the actual downloaded dataset before the database is implemented.
+3. DISTRIBUTION_ZONE
+
+Column	Description
+Zone_ID (PK)	Unique zone identifier
+Zone_Name	Name of the distribution zone
+
+4. CONSUMPTION_READING
+
+Column	Description
+Reading_ID (PK)	Unique consumption reading identifier
+Time_ID (FK)	References TIME_DIMENSION
+Zone_ID (FK)	References DISTRIBUTION_ZONE
+Consumption	Electricity consumption value
+
+A unique constraint on (Time_ID, Zone_ID) ensures that each zone has only one consumption reading for each timestamp.
+
+5. PEAK_DEMAND_ALERT
+
+Column	Description
+Alert_ID (PK)	Unique alert identifier
+Reading_ID (FK)	References CONSUMPTION_READING
+Alert_Date	Date and time the alert is generated
+Alert_Status	Current status of the alert
+
+Note: PEAK_DEMAND_ALERT is a proposed system-generated table. It does not exist in the original dataset. Alerts will be generated later using a defined peak-demand rule.
+
+Improvement: The tables separate time, weather, zone, consumption, and alert information. This reduces unnecessary repetition and supports data integrity.
+
+6. Mapping Original Columns to 3NF Tables
+
+Original Dataset Column	Target Table	Target Column
+DateTime	TIME_DIMENSION	DateTime
+Temperature	WEATHER_READING	Temperature
+Humidity	WEATHER_READING	Humidity
+Wind Speed	WEATHER_READING	Wind_Speed
+general diffuse flows	WEATHER_READING	General_Diffuse_Flows
+diffuse flows	WEATHER_READING	Diffuse_Flows
+Zone 1 Power Consumption	CONSUMPTION_READING	Consumption, linked to Zone 1
+Zone 2 Power Consumption	CONSUMPTION_READING	Consumption, linked to Zone 2
+Zone 3 Power Consumption	CONSUMPTION_READING	Consumption, linked to Zone 3
+
+The primary keys, Zone_ID, Reading_ID, and alert attributes are introduced by the logical database design and are not original CSV columns.
+
+7. Conclusion
+
+The normalization process transforms the original wide dataset into five related tables. Repeating groups and partial dependencies are removed, and the proposed 3NF design separates time, weather, distribution zones, consumption readings, and system-generated alerts.
+
+This structure improves data organization, reduces redundancy, and provides a foundation for the Electricity Consumption and Peak-Demand Monitoring System.
