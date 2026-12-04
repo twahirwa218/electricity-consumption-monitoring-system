@@ -54,3 +54,16 @@ Note: PEAK_DEMAND_ALERT is a proposed system-generated table. Its information is
 The data dictionary describes the five tables, their columns, keys, and constraints. It provides a clear reference for implementing the database in Oracle.
 
 Oracle data types and column sizes will be specified during the physical database design phase.
+## Phase IV — Final Table Design
+
+### 1. TIME_DIMENSION
+
+**Purpose:**
+This table stores each unique date and time of electricity consumption measurements. It provides a time reference for connecting consumption readings and weather readings.
+
+**Normalization (3NF):**
+The table is in Third Normal Form (3NF) because each column describes the time record, and the attributes depend on the primary key. DateTime is unique to prevent duplicate time records.
+
+**Keys:**
+- Primary Key: Time_ID
+- Unique Key: DateTime
