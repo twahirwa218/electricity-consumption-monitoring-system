@@ -143,3 +143,19 @@ Oracle data types and column sizes will be specified during the physical databas
 | Alert_Date | TIMESTAMP | No | NOT NULL | Records the date and time when the alert was generated. |
 | Alert_Status | VARCHAR2(20) | No | CHECK (Alert_Status IN ('ACTIVE', 'RESOLVED')) | Shows whether the alert is still active or has been resolved. |
 
+## Referential Actions — Foreign-Key Decision Table
+
+| Foreign Key | Child Table | Parent Table | Rule Chosen | Reason |
+|---|---|---|---|---|
+| fk_weather_time | WEATHER_READING | TIME_DIMENSION | ON DELETE CASCADE | Weather records should be removed when their associated time record is deleted. |
+| fk_consumption_time | CONSUMPTION_READING | TIME_DIMENSION | NO ACTION | A time record cannot be deleted while consumption readings still depend on it. |
+| fk_consumption_zone | CONSUMPTION_READING | DISTRIBUTION_ZONE | NO ACTION | A distribution zone cannot be deleted while consumption readings reference it. |
+| fk_alert_reading | PEAK_DEMAND_ALERT | CONSUMPTION_READING | ON DELETE SET NULL | Alerts should remain available even if their original consumption reading is deleted. |
+
+### Handling Key Updates in Oracle
+
+Oracle does not support ON UPDATE CASCADE for foreign keys.
+Primary keys should therefore be stable and should not be changed unnecessarily.
+If a key must change, the related child records must be updated carefully within a transaction.
+This helps maintain referential integrity between parent and child tables.
+
