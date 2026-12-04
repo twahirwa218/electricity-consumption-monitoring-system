@@ -152,3 +152,63 @@ The primary keys, Zone_ID, Reading_ID, and alert attributes are introduced by th
 The normalization process transforms the original wide dataset into five related tables. Repeating groups and partial dependencies are removed, and the proposed 3NF design separates time, weather, distribution zones, consumption readings, and system-generated alerts.
 
 This structure improves data organization, reduces redundancy, and provides a foundation for the Electricity Consumption and Peak-Demand Monitoring System.
+8. Example of Transforming One Raw Record into 3NF
+
+This example demonstrates how one original CSV record is distributed into the normalized database tables.
+
+Original Raw Record
+
+Field	Value
+DateTime	1/1/2017 0:00
+Temperature	6.559
+Humidity	73.8
+Wind Speed	0.083
+General Diffuse Flows	0.051
+Diffuse Flows	0.119
+Zone 1 Power Consumption	34055.6962
+Zone 2 Power Consumption	16128.87538
+Zone 3 Power Consumption	20240.96386
+
+Transformation into 3NF
+
+1. TIME_DIMENSION
+
+The timestamp is stored once.
+
+Time_ID	DateTime
+1	1/1/2017 0:00
+
+2. WEATHER_READING
+
+The weather measurements are stored separately and linked to the timestamp.
+
+Time_ID	Temperature	Humidity	Wind_Speed	General_Diffuse_Flows	Diffuse_Flows
+1	6.559	73.8	0.083	0.051	0.119
+
+3. DISTRIBUTION_ZONE
+
+The three zone names are stored separately.
+
+Zone_ID	Zone_Name
+1	Zone 1
+2	Zone 2
+3	Zone 3
+
+4. CONSUMPTION_READING
+
+The three consumption values become three separate records.
+
+Reading_ID	Time_ID	Zone_ID	Consumption
+1	1	1	34055.6962
+2	1	2	16128.87538
+3	1	3	20240.96386
+
+5. PEAK_DEMAND_ALERT
+
+No alert record is created from this raw CSV row alone. This table will receive records later when the application detects consumption above its defined peak-demand threshold.
+
+Explanation
+
+One original CSV record produces one time record, one weather record, and three consumption records. The zone names are stored once in DISTRIBUTION_ZONE and referenced using Zone_ID.
+
+This transformation reduces repeated information and supports the 3NF database design.
