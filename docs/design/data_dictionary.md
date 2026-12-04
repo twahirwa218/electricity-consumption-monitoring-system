@@ -1,62 +1,56 @@
 Data Dictionary
 
-1. Distribution_Zone
+1. TIME_DIMENSION
 
-Stores information about electricity distribution zones.
+Column Name	Description	Key	Required	Unique
+Time_ID	Unique identifier for each timestamp	Primary Key	Yes	Yes
+DateTime	Date and time when measurements were recorded	—	Yes	Yes
 
-Column	Description	Required	Unique
-Zone_ID	Unique identifier for each zone	Yes	Yes
-Zone_Name	Name of the distribution zone	Yes	Yes
+2. WEATHER_READING
 
-2. Consumption_Reading
+Column Name	Description	Key	Required	Unique
+Time_ID	Identifies the time associated with weather measurements	Primary Key, Foreign Key	Yes	Yes
+Temperature	Recorded temperature at that time	—	Yes	No
+Humidity	Recorded humidity at that time	—	Yes	No
+Wind_Speed	Recorded wind speed	—	Yes	No
+General_Diffuse_Flows	General diffuse flow measurement	—	Yes	No
+Diffuse_Flows	Diffuse flow measurement	—	Yes	No
 
-Stores electricity consumption measurements.
+3. DISTRIBUTION_ZONE
 
-Column	Description	Required	Unique
-Reading_ID	Unique identifier for each reading	Yes	Yes
-Zone_ID	Identifies the distribution zone	Yes	No
-Time_ID	Identifies when the reading was recorded	Yes	No
-Consumption	Amount of electricity consumed	Yes	No
+Column Name	Description	Key	Required	Unique
+Zone_ID	Unique identifier for each distribution zone	Primary Key	Yes	Yes
+Zone_Name	Name of the distribution zone, such as Zone 1, Zone 2, or Zone 3	—	Yes	Yes
 
-3. Weather_Reading
+4. CONSUMPTION_READING
 
-Stores weather measurements recorded during the monitoring period.
+Column Name	Description	Key	Required	Unique
+Reading_ID	Unique identifier for each consumption reading	Primary Key	Yes	Yes
+Time_ID	Identifies when the consumption was recorded	Foreign Key	Yes	No
+Zone_ID	Identifies the distribution zone	Foreign Key	Yes	No
+Consumption	Electricity consumption recorded for a zone at a particular time	—	Yes	No
 
-Column	Description	Required	Unique
-Weather_ID	Unique identifier for each weather record	Yes	Yes
-Time_ID	Identifies when the weather was recorded	Yes	No
-Temperature	Recorded temperature	No	No
-Humidity	Recorded humidity	No	No
-Wind_Speed	Recorded wind speed	No	No
+Additional constraint: The combination of Time_ID and Zone_ID must be unique.
 
-4. Time_Dimension
+5. PEAK_DEMAND_ALERT
 
-Stores date and time information.
+Column Name	Description	Key	Required	Unique
+Alert_ID	Unique identifier for each peak-demand alert	Primary Key	Yes	Yes
+Reading_ID	Identifies the consumption reading that generated the alert	Foreign Key	Yes	No
+Alert_Date	Date and time when the alert was generated	—	Yes	No
+Alert_Status	Current status of the alert	—	Yes	No
 
-Column	Description	Required	Unique
-Time_ID	Unique identifier for each time record	Yes	Yes
-Date	Date of the reading	Yes	No
-Time	Time of the reading	Yes	No
-
-5. Peak_Demand_Alert
-
-Stores information about periods of high electricity demand.
-
-Column	Description	Required	Unique
-Alert_ID	Unique identifier for each alert	Yes	Yes
-Zone_ID	Distribution zone where high demand was detected	Yes	No
-Reading_ID	Reading associated with the alert	Yes	No
-Alert_Date	Date the alert was recorded	Yes	No
-Alert_Status	Status of the alert	Yes	No
+Note: PEAK_DEMAND_ALERT is a proposed system-generated table. Its information is not included in the original CSV dataset.
 
 6. Relationships
 
-* One distribution zone can have many consumption readings.
-* One time record can be associated with many consumption readings.
-* One time record can have a weather reading.
-* One distribution zone can have many peak-demand alerts.
-* One consumption reading can be associated with a peak-demand alert.
+1. TIME_DIMENSION has a one-to-one relationship with WEATHER_READING.
+2. TIME_DIMENSION has a one-to-many relationship with CONSUMPTION_READING.
+3. DISTRIBUTION_ZONE has a one-to-many relationship with CONSUMPTION_READING.
+4. CONSUMPTION_READING has a one-to-many relationship with PEAK_DEMAND_ALERT.
 
-7. Note
+7. Conclusion
 
-This is a proposed logical data dictionary. The final columns and relationships must be verified against the actual dataset before database implementation.
+The data dictionary describes the five tables, their columns, keys, and constraints. It provides a clear reference for implementing the database in Oracle.
+
+Oracle data types and column sizes will be specified during the physical database design phase.
