@@ -56,14 +56,90 @@ The data dictionary describes the five tables, their columns, keys, and constrai
 Oracle data types and column sizes will be specified during the physical database design phase.
 ## Phase IV — Final Table Design
 
-### 1. TIME_DIMENSION
+## 1. TIME_DIMENSION
 
-**Purpose:**
-This table stores each unique date and time of electricity consumption measurements. It provides a time reference for connecting consumption readings and weather readings.
+**Purpose:** Stores the unique date and time of each electricity measurement.
 
-**Normalization (3NF):**
-The table is in Third Normal Form (3NF) because each column describes the time record, and the attributes depend on the primary key. DateTime is unique to prevent duplicate time records.
+**Normalization:** The table is in 3NF because each attribute describes the time record and depends on its primary key.
 
 **Keys:**
 - Primary Key: Time_ID
 - Unique Key: DateTime
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| Time_ID | NUMBER(10) | No | PRIMARY KEY | Uniquely identifies each time record. |
+| DateTime | TIMESTAMP | No | UNIQUE, NOT NULL | Stores the exact date and time of each measurement and prevents duplicate timestamps. |
+
+## 2. WEATHER_READING
+
+**Purpose:** Stores weather measurements recorded at each time interval, including temperature, humidity, wind speed and diffuse flows.
+
+**Normalization:** The table is in 3NF because each weather measurement belongs to one weather record, identified by Weather_ID. Time_ID links the weather record to TIME_DIMENSION.
+
+**Keys:**
+- Primary Key: Weather_ID
+- Foreign Key: Time_ID references TIME_DIMENSION(Time_ID)
+- Unique Key: Time_ID
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| Weather_ID | NUMBER(10) | No | PRIMARY KEY | Uniquely identifies each weather record. |
+| Time_ID | NUMBER(10) | No | FOREIGN KEY, UNIQUE | Connects the weather record to its corresponding time record and prevents duplicate weather records for the same time. |
+| Temperature | NUMBER(8,2) | No | NOT NULL | Stores the recorded temperature. |
+| Humidity | NUMBER(5,2) | Yes | CHECK (Humidity BETWEEN 0 AND 100) | Stores humidity as a percentage between 0 and 100. |
+| Wind_Speed | NUMBER(8,2) | Yes | CHECK (Wind_Speed >= 0) | Stores wind speed; negative values are not allowed. |
+| General_Diffuse_Flows | NUMBER(10,2) | Yes | CHECK (General_Diffuse_Flows >= 0) | Stores general diffuse flow measurements. |
+| Diffuse_Flows | NUMBER(10,2) | Yes | CHECK (Diffuse_Flows >= 0) | Stores diffuse flow measurements. |
+
+## 3. DISTRIBUTION_ZONE
+
+**Purpose:** Stores the distribution zones where electricity consumption is measured.
+
+**Normalization:** The table is in 3NF because each zone is stored once, and its attributes depend on the zone's primary key.
+
+**Keys:**
+- Primary Key: Zone_ID
+- Unique Key: Zone_Name
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| Zone_ID | NUMBER(10) | No | PRIMARY KEY | Uniquely identifies each distribution zone. |
+| Zone_Name | VARCHAR2(50) | No | UNIQUE, NOT NULL | Stores the name of each distribution zone and prevents duplicate zone names. |
+
+## 4. CONSUMPTION_READING
+
+**Purpose:** Stores electricity consumption measurements for each distribution zone at each recorded time.
+
+**Normalization:** The table is in 3NF because each reading is stored as one record. Time and zone details are stored separately in their own tables, reducing data duplication.
+
+**Keys:**
+- Primary Key: Reading_ID
+- Foreign Key: Time_ID references TIME_DIMENSION(Time_ID)
+- Foreign Key: Zone_ID references DISTRIBUTION_ZONE(Zone_ID)
+- Unique combination: Time_ID and Zone_ID
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| Reading_ID | NUMBER(10) | No | PRIMARY KEY | Uniquely identifies each electricity consumption record. |
+| Time_ID | NUMBER(10) | No | FOREIGN KEY, NOT NULL | Identifies when the electricity consumption was recorded. |
+| Zone_ID | NUMBER(10) | No | FOREIGN KEY, NOT NULL | Identifies the distribution zone where consumption was measured. |
+| Consumption | NUMBER(12,5) | No | CHECK (Consumption >= 0) | Stores the electricity consumption value and prevents negative readings. |
+
+## 5. PEAK_DEMAND_ALERT
+
+**Purpose:** Stores alerts generated when electricity consumption reaches a high-demand level. It helps distribution network operators monitor and manage peak demand.
+
+**Normalization:** The table is in 3NF because each alert has its own primary key, and its attributes depend on that key. Consumption reading details are stored separately in CONSUMPTION_READING.
+
+**Keys:**
+- Primary Key: Alert_ID
+- Foreign Key: Reading_ID references CONSUMPTION_READING(Reading_ID)
+
+| Column | Data Type | NULL? | Constraint | Why / Description |
+|---|---|---|---|---|
+| Alert_ID | NUMBER(10) | No | PRIMARY KEY | Uniquely identifies each peak-demand alert. |
+| Reading_ID | NUMBER(10) | No | FOREIGN KEY, NOT NULL | Identifies the consumption reading that generated the alert. |
+| Alert_Date | TIMESTAMP | No | NOT NULL | Records the date and time when the alert was generated. |
+| Alert_Status | VARCHAR2(20) | No | CHECK (Alert_Status IN ('ACTIVE', 'RESOLVED')) | Shows whether the alert is still active or has been resolved. |
+
