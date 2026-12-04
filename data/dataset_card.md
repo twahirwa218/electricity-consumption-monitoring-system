@@ -22,7 +22,7 @@ CSV (Comma-Separated Values)
 
 6. Dataset Size
 
-52,417 records (rows).
+52,416 records (rows).
 
 7. Date Collected
 13 November 2026
