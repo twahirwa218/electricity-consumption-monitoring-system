@@ -1,1 +1,6 @@
-
+-- Student Name: Ineza Twahirwa Shemsa
+-- Student ID: 20252SEN351
+-- Group: I
+-- Project: Electricity Consumption and Peak-Demand Monitoring System for Distribution Networks
+-- Script: 05_staging_load.sql
+-- Purpose: Create a staging table for importing the original electricity dataset.
