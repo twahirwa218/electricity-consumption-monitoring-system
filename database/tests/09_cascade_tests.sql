@@ -1,0 +1,7 @@
+-- Student Name: Ineza Twahirwa Shemsa
+-- Student ID: 20252SEN351
+-- Group: I
+-- Project: Electricity Consumption and Peak-Demand Monitoring System
+-- Script: 09_cascade_tests.sql
+-- Purpose: Demonstrate ON DELETE CASCADE,
+-- ON DELETE SET NULL, and default NO ACTION behavior.
