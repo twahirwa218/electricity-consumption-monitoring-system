@@ -139,7 +139,7 @@ Oracle data types and column sizes will be specified during the physical databas
 | Column | Data Type | NULL? | Constraint | Why / Description |
 |---|---|---|---|---|
 | Alert_ID | NUMBER(10) | No | PRIMARY KEY | Uniquely identifies each peak-demand alert. |
-| Reading_ID | NUMBER(10) | No | FOREIGN KEY, NOT NULL | Identifies the consumption reading that generated the alert. |
+| Reading_ID | NUMBER(10) | Yes | FOREIGN KEY, ON DELETE SET NULL | Identifies the consumption reading that generated the alert. It may be NULL if the original reading is deleted|
 | Alert_Date | TIMESTAMP | No | NOT NULL | Records the date and time when the alert was generated. |
 | Alert_Status | VARCHAR2(20) | No | CHECK (Alert_Status IN ('ACTIVE', 'RESOLVED')) | Shows whether the alert is still active or has been resolved. |
 
