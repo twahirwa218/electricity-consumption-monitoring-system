@@ -1,0 +1,7 @@
+-- Student Name: Ineza Twahirwa Shemsa
+-- Student ID: 20252SEN351
+-- Group: I
+-- Project: Electricity Consumption and Peak-Demand Monitoring System
+-- Script: 10_validation.sql
+-- Purpose: Validate loaded records, relationships,
+-- constraints, views, and data integrity.
