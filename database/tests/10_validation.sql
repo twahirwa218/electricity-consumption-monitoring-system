@@ -40,3 +40,19 @@ LEFT JOIN DISTRIBUTION_ZONE z
     ON c.Zone_ID = z.Zone_ID
 WHERE t.Time_ID IS NULL
    OR z.Zone_ID IS NULL;
+-- 4. Verify reporting view
+
+SELECT *
+FROM VW_ELECTRICITY_REPORTING
+FETCH FIRST 10 ROWS ONLY;
+
+-- 5. Verify zone consumption summary
+
+SELECT *
+FROM VW_ZONE_CONSUMPTION_SUMMARY;
+
+-- 6. Verify protected active alerts view
+
+SELECT *
+FROM VW_ACTIVE_PEAK_ALERTS
+FETCH FIRST 10 ROWS ONLY;
