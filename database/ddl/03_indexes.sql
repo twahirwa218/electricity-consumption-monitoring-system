@@ -13,3 +13,14 @@ TABLESPACE ELEC_IDX;
 CREATE INDEX idx_alert_reading
 ON PEAK_DEMAND_ALERT (READING_ID)
 TABLESPACE ELEC_IDX;
+
+-- INDEX JUSTIFICATION
+-- IDX_CONSUMPTION_ZONE:
+-- Speeds up searches and filtering of consumption readings by Zone_ID.
+-- IDX_ALERT_READING:
+-- Improves lookup of peak-demand alerts linked to consumption readings.
+--
+-- PERFORMANCE TEST:
+-- The indexed query used INDEX RANGE SCAN with an estimated cost of 166.
+-- The full table scan had an estimated cost of 173.
+-- This demonstrates a lower estimated query cost when using the index.
