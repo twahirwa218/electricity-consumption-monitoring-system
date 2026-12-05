@@ -1,1 +1,6 @@
-
+-- Student Name: Ineza Twahirwa Shemsa
+-- Student ID: 20252SEN351
+-- Group: I
+-- Project: Electricity Consumption and Peak-Demand Monitoring System for Distribution Networks
+-- Script: 08_constraint_tests.sql
+-- Purpose: Test primary key, foreign key, unique, NOT NULL and CHECK constraints.
