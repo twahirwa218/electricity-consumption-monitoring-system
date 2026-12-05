@@ -1,0 +1,63 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="kyF_a98bd3o0WjlF-VMJ">
+    <mxGraphModel dx="1094" dy="598" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-6" edge="1" parent="1" source="wSNgS_Tf68sPdulfGwZS-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wSNgS_Tf68sPdulfGwZS-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="TIME_DIMENSION&lt;div&gt;PK Time_ID&lt;/div&gt;&lt;div&gt;DateTime&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;(UQ, NOT NULL)&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="240" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;WEATHER_READING&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PK Weather_ID&lt;/div&gt;&lt;div&gt;FK Time_ID (UQ, NOT NULL)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Temperature (NOT NULL)&lt;/div&gt;&lt;div&gt;Humidity (CK: 0–100)&lt;/div&gt;&lt;div&gt;Wind_Speed (CK: &amp;gt;= 0)&lt;/div&gt;&lt;div&gt;General_Diffuse_Flows (CK: &amp;gt;= 0)&lt;/div&gt;&lt;div&gt;Diffuse_Flows (CK: &amp;gt;= 0)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="280" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-9" edge="1" parent="1" source="wSNgS_Tf68sPdulfGwZS-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;CONSUMPTION_READING&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PK Reading_ID&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;FK Time_ID (NOT NULL)&lt;/div&gt;&lt;div&gt;FK Zone_ID (NOT NULL)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Consumption (NOT NULL, CK: &amp;gt;= 0)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="240" x="600" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-8" edge="1" parent="1" source="wSNgS_Tf68sPdulfGwZS-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wSNgS_Tf68sPdulfGwZS-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="DISTRIBUTION_ZONE&lt;div&gt;PK ZONE_ID&lt;/div&gt;&lt;div&gt;Zone_Name(&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;UQ, NOT NULL)&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="240" x="40" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;PEAK_DEMAND_ALERT&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PK Alert_ID&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;FK Reading_ID (ON DELETE SET NULL&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Alert_Date (NOT NULL)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Alert_Status (NOT NULL,&lt;/div&gt;&lt;div&gt;CK: &#39;ACTIVE&#39;, &#39;RESOLVED&#39;)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="587" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-10" edge="1" parent="1" source="wSNgS_Tf68sPdulfGwZS-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.01;entryY=0.685;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="wSNgS_Tf68sPdulfGwZS-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="140" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="160" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="260" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="270" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
+          <mxGeometry height="30" width="60" x="700" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="550" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="820" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="wSNgS_Tf68sPdulfGwZS-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="N" vertex="1">
+          <mxGeometry height="30" width="60" x="720" y="210" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
