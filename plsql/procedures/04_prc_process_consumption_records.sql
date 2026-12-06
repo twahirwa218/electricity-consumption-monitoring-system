@@ -1,0 +1,48 @@
+/*
+Student Name: Ineza Twahirwa Shemsa
+Student ID: 20252SEN351
+Group: I
+Project: Electricity Consumption and Peak Demand Monitoring System
+Description: Processes high-consumption records using an explicit cursor and BULK COLLECT.
+*/
+
+CREATE OR REPLACE PROCEDURE PRC_PROCESS_CONSUMPTION_RECORDS
+(
+    P_THRESHOLD IN CONSUMPTION_READING.CONSUMPTION%TYPE,
+    P_RECORD_COUNT OUT NUMBER
+)
+AS
+    CURSOR CUR_HIGH_CONSUMPTION IS
+        SELECT READING_ID, CONSUMPTION
+        FROM CONSUMPTION_READING
+        WHERE CONSUMPTION > P_THRESHOLD;
+
+    TYPE T_READING_TABLE IS TABLE OF CUR_HIGH_CONSUMPTION%ROWTYPE;
+    V_READINGS T_READING_TABLE;
+BEGIN
+    IF P_THRESHOLD IS NULL OR P_THRESHOLD < 0 THEN
+        RAISE_APPLICATION_ERROR(-20030, 'Invalid consumption threshold.');
+    END IF;
+
+    OPEN CUR_HIGH_CONSUMPTION;
+    FETCH CUR_HIGH_CONSUMPTION BULK COLLECT INTO V_READINGS;
+    CLOSE CUR_HIGH_CONSUMPTION;
+
+    P_RECORD_COUNT := V_READINGS.COUNT;
+
+    DBMS_OUTPUT.PUT_LINE(
+        'High-consumption records found: ' || P_RECORD_COUNT
+    );
+
+EXCEPTION
+    WHEN OTHERS THEN
+        IF CUR_HIGH_CONSUMPTION%ISOPEN THEN
+            CLOSE CUR_HIGH_CONSUMPTION;
+        END IF;
+
+        RAISE_APPLICATION_ERROR(
+            -20031,
+            'Unable to process consumption records: ' || SQLERRM
+        );
+END;
+/
