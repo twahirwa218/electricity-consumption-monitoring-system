@@ -1,0 +1,111 @@
+-- Student Name: Ineza Twahirwa Shemsa
+-- Student ID: 20252SEN351
+-- Group: I
+-- Project: Electricity Consumption and Peak Demand Monitoring System
+-- File: 01_test_procedures.sql
+
+SET SERVEROUTPUT ON;
+
+-- Test 1: Add a consumption reading
+DECLARE
+    V_TIME_ID TIME_DIMENSION.TIME_ID%TYPE;
+    V_ZONE_ID DISTRIBUTION_ZONE.ZONE_ID%TYPE;
+    V_READING_ID CONSUMPTION_READING.READING_ID%TYPE;
+BEGIN
+    SELECT T.TIME_ID, Z.ZONE_ID
+    INTO V_TIME_ID, V_ZONE_ID
+    FROM TIME_DIMENSION T
+    CROSS JOIN DISTRIBUTION_ZONE Z
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM CONSUMPTION_READING C
+        WHERE C.TIME_ID = T.TIME_ID
+        AND C.ZONE_ID = Z.ZONE_ID
+    )
+    FETCH FIRST 1 ROW ONLY;
+
+    PRC_ADD_CONSUMPTION_READING(
+        P_TIME_ID => V_TIME_ID,
+        P_ZONE_ID => V_ZONE_ID,
+        P_CONSUMPTION => 35000,
+        P_READING_ID => V_READING_ID
+    );
+
+    DBMS_OUTPUT.PUT_LINE('Test 1 - New Reading ID: ' || V_READING_ID);
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Test 1 failed: ' || SQLERRM);
+END;
+/
+
+-- Test 2: Generate a peak-demand alert
+BEGIN
+    PRC_GENERATE_PEAK_ALERT(
+        P_READING_ID => 94543,
+        P_THRESHOLD => 50000
+    );
+
+    DBMS_OUTPUT.PUT_LINE('Test 2 - Peak alert procedure executed.');
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Test 2 failed: ' || SQLERRM);
+END;
+/
+
+-- Test 3: Update an existing alert
+DECLARE
+    V_ALERT_ID PEAK_DEMAND_ALERT.ALERT_ID%TYPE;
+    V_OLD_STATUS PEAK_DEMAND_ALERT.ALERT_STATUS%TYPE;
+    V_NEW_STATUS PEAK_DEMAND_ALERT.ALERT_STATUS%TYPE;
+BEGIN
+    SELECT ALERT_ID, ALERT_STATUS
+    INTO V_ALERT_ID, V_OLD_STATUS
+    FROM PEAK_DEMAND_ALERT
+    WHERE ROWNUM = 1;
+
+    IF V_OLD_STATUS = 'ACTIVE' THEN
+        V_NEW_STATUS := 'RESOLVED';
+    ELSE
+        V_NEW_STATUS := 'ACTIVE';
+    END IF;
+
+    PRC_UPDATE_ALERT_STATUS(V_ALERT_ID, V_NEW_STATUS);
+
+    DBMS_OUTPUT.PUT_LINE('Test 3 - Alert status updated.');
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Test 3 failed: ' || SQLERRM);
+END;
+/
+
+-- Test 4: Process consumption records
+DECLARE
+    V_RECORD_COUNT NUMBER;
+BEGIN
+    PRC_PROCESS_CONSUMPTION_RECORDS(
+        P_THRESHOLD => 50000,
+        P_RECORD_COUNT => V_RECORD_COUNT
+    );
+
+    DBMS_OUTPUT.PUT_LINE('Test 4 - Records processed: ' || V_RECORD_COUNT);
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Test 4 failed: ' || SQLERRM);
+END;
+/
+
+-- Test 5: Test the IN OUT parameter
+DECLARE
+    V_TOTAL_COUNT NUMBER := 10;
+BEGIN
+    PRC_ACCUMULATE_ALERT_COUNT(
+        P_NEW_COUNT => 5,
+        P_TOTAL_COUNT => V_TOTAL_COUNT
+    );
+
+    DBMS_OUTPUT.PUT_LINE('Test 5 - Final total: ' || V_TOTAL_COUNT);
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Test 5 failed: ' || SQLERRM);
+END;
+/
