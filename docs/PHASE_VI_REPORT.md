@@ -178,8 +178,69 @@ This confirmed that the database user could successfully access the `CONSUMPTION
 The current database PDB was verified as:
 
 `I_20252SEN351_INEZA_ELEC_DB`
+## 9. Power BI Dashboard Implementation
 
-## 9. Testing Results Summary
+An interactive Power BI dashboard was developed to visualize electricity consumption and peak demand across the three distribution zones.
+
+The dashboard provides a visual overview of electricity consumption, distribution zones and peak-demand alerts.
+
+### 9.1 Dashboard Components
+
+The dashboard includes the following components:
+
+**1. KPI Cards**
+
+Three KPI cards were created to display important system statistics:
+
+- Total Electricity Readings: 157.25K
+- Total Distribution Zones: 3
+- Total Peak Demand Alerts: 7.87K
+
+**2. Average Electricity Consumption by Distribution Zone**
+
+A clustered column chart was created to compare average electricity consumption across the three distribution zones.
+
+**3. Peak Electricity Demand Over Time**
+
+A line chart was created to visualize peak electricity demand over time.
+
+**4. Peak Demand Alerts and Status Monitoring**
+
+A table was created to display:
+- Alert ID
+- Reading ID
+- Alert Date
+- Alert Status
+
+**5. Distribution Zone Slicer**
+
+A slicer was added to allow users to filter dashboard information by Zone 1, Zone 2 and Zone 3.
+
+**6. Electricity Consumption Distribution by Zone**
+
+A donut chart was created to display the contribution of each distribution zone to total electricity consumption.
+
+### 9.2 Dashboard Testing
+
+The dashboard was tested by selecting different distribution zones using the slicer.
+
+The visualizations were checked to confirm that the selected zone filters the displayed information.
+
+The completed dashboard was saved as:
+
+`Electricity_Consumption_Dashboard.pbix`
+
+### 9.3 Dashboard Benefits
+
+The Power BI dashboard improves the presentation and interpretation of electricity consumption data.
+
+It helps users:
+- Monitor electricity consumption across distribution zones.
+- Identify peak-demand patterns.
+- Review generated alerts.
+- Compare consumption between zones.
+- Interact with electricity consumption information through visual filters.
+## 10. Testing Results Summary
 
 | Test | Result |
 |---|---|
@@ -198,7 +259,7 @@ The current database PDB was verified as:
 | Object privilege inspection | Completed |
 | Consumption table access test | Successful |
 
-## 10. Conclusion
+## 11. Conclusion
 
 Phase VI successfully demonstrated database security controls, activity monitoring and performance analysis for the Electricity Consumption and Peak Demand Monitoring System.
 
